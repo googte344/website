@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pivot Computer Services — Professional computer repair in Midland, MI. Complimentary diagnostics. Desktop and laptop service.">
+    <title>Pivot Computer Services — Midland, MI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #fcfcfc;
+            color: #1a1a1a;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .main-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 40px 0 40px;
+            opacity: 0;
+            animation: fadeInDown 0.6s ease 0.1s forwards;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #111111;
+            letter-spacing: -0.01em;
+            transition: color 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .logo:hover { color: #4a7c5c; }
+
+        .nav-link {
+            font-size: 0.95em;
+            font-weight: 500;
+            color: #555555;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover { color: #4a7c5c; }
+        .nav-link.active { color: #4a7c5c; }
+
+        .nav-contact {
+            font-size: 0.95em;
+            font-weight: 500;
+            color: #ffffff;
+            background: #4a7c5c;
+            padding: 12px 22px;
+            border-radius: 8px;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-contact:hover {
+            background: #3d6b4e;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(74, 124, 92, 0.25);
+        }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 120px 40px 80px 40px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.8em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #4a7c5c;
+            background: #edf5f0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.2s forwards;
+        }
+
+        .hero h1 {
+            font-size: 3.6em;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #0d0d0d;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.35s forwards;
+        }
+
+        .hero p {
+            font-size: 1.25em;
+            color: #555555;
+            font-weight: 400;
+            max-width: 600px;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-primary {
+            display: inline-block;
+            font-size: 1.05em;
+            font-weight: 500;
+            color: #ffffff;
+            background: #4a7c5c;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 24px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.65s forwards;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .btn-primary:hover {
+            background: #3d6b4e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(74, 124, 92, 0.3);
+        }
+
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-secondary {
+            display: inline-block;
+            font-size: 1.05em;
+            font-weight: 500;
+            color: #4a7c5c;
+            background: #edf5f0;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+            margin-top: 24px;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .btn-secondary:hover {
+            background: #dce9e1;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary:active { transform: translateY(0); }
+
+        .divider {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .divider hr {
+            border: none;
+            border-top: 1px solid #ebebeb;
+        }
+
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .section-label {
+            font-size: 0.75em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #999999;
+            margin-bottom: 24px;
+        }
+
+        .section h2 {
+            font-size: 1.8em;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #111111;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            font-size: 1.1em;
+            color: #3d3d3d;
+            max-width: 620px;
+            line-height: 1.75;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-top: 16px;
+        }
+
+        .service-item {
+            padding: 24px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: transform 0.2s ease;
+            cursor: default;
+        }
+
+        .service-item:hover { transform: translateX(6px); }
+
+        .service-icon {
+            font-size: 1.3em;
+            color: #4a7c5c;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .service-item:hover .service-icon { transform: scale(1.2); }
+
+        .service-text {
+            font-size: 1.05em;
+            font-weight: 500;
+            color: #2a2a2a;
+        }
+
+        .terms-card {
+            background: #f9f9f9;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            padding: 36px 40px;
+            margin-top: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .terms-card:hover {
+            border-color: #d5e5db;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .terms-card p {
+            font-size: 1.05em;
+            color: #3d3d3d;
+            max-width: 100%;
+            margin-bottom: 16px;
+            padding-left: 22px;
+            position: relative;
+        }
+
+        .terms-card p:last-child { margin-bottom: 0; }
+
+        .terms-card p::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 8px;
+            height: 8px;
+            background: #4a7c5c;
+            border-radius: 50%;
+            transition: transform 0.2s ease;
+        }
+
+        .terms-card:hover p::before { transform: scale(1.3); }
+
+        .about-text p {
+            margin-bottom: 16px;
+            font-size: 1.1em;
+            max-width: 620px;
+        }
+
+        .about-text p:last-child { margin-bottom: 0; }
+
+        .guide-intro {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 40px 60px 40px;
+        }
+
+        .guide-intro h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #0d0d0d;
+            margin-bottom: 20px;
+        }
+
+        .guide-intro p {
+            font-size: 1.15em;
+            color: #555555;
+            max-width: 620px;
+            line-height: 1.75;
+        }
+
+        .guide-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .guide-section h2 {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #111111;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            max-width: 620px;
+        }
+
+        .guide-section .guide-tag {
+            display: inline-block;
+            font-size: 0.72em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #4a7c5c;
+            background: #edf5f0;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        .guide-section p {
+            font-size: 1.05em;
+            color: #3d3d3d;
+            max-width: 620px;
+            margin-bottom: 14px;
+            line-height: 1.75;
+        }
+
+        .guide-section ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 14px;
+            max-width: 620px;
+        }
+
+        .guide-section ul li {
+            font-size: 1em;
+            color: #3d3d3d;
+            padding: 9px 0;
+            padding-left: 22px;
+            position: relative;
+            line-height: 1.65;
+        }
+
+        .guide-section ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 15px;
+            width: 6px;
+            height: 6px;
+            background: #cccccc;
+            border-radius: 50%;
+        }
+
+        .guide-note {
+            background: #f9f7f0;
+            border: 1px solid #ebe6d0;
+            border-radius: 10px;
+            padding: 22px 24px;
+            margin-top: 20px;
+            font-size: 0.95em;
+            color: #5c5518;
+            max-width: 620px;
+            line-height: 1.7;
+        }
+
+        .guide-note strong { color: #3d380a; }
+
+        .guide-cta {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 40px 100px 40px;
+            text-align: center;
+        }
+
+        .guide-cta p {
+            font-size: 1.1em;
+            color: #555555;
+            margin-bottom: 24px;
+        }
+
+        .section-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .section-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-overlay.active .modal {
+            animation: modalIn 0.35s ease forwards;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 44px;
+            max-width: 520px;
+            width: 100%;
+            max-height: 90vh;
+            max-height: 90dvh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 22px;
+            right: 26px;
+            background: none;
+            border: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            color: #999999;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: color 0.2s ease, transform 0.2s ease;
+            z-index: 10;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #333333;
+            transform: rotate(90deg);
+        }
+
+        .modal h3 {
+            font-size: 1.35em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #111111;
+            padding-right: 30px;
+        }
+
+        .modal-subtitle {
+            font-size: 1em;
+            color: #666666;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88em;
+            font-weight: 500;
+            color: #333333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95em;
+            color: #1a1a1a;
+            background: #fafafa;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            resize: vertical;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .form-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23999999' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4a7c5c;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(74, 124, 92, 0.1);
+        }
+
+        .form-group-other {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            margin-bottom: 0;
+            transition: max-height 0.35s ease, opacity 0.35s ease, margin-bottom 0.35s ease;
+        }
+
+        .form-group-other.visible {
+            max-height: 200px;
+            opacity: 1;
+            margin-bottom: 20px;
+        }
+
+        .form-group-other label {
+            display: block;
+            font-size: 0.88em;
+            font-weight: 500;
+            color: #333333;
+            margin-bottom: 8px;
+        }
+
+        .form-group-other textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95em;
+            color: #1a1a1a;
+            background: #fafafa;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            resize: vertical;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .form-group-other textarea:focus {
+            outline: none;
+            border-color: #4a7c5c;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(74, 124, 92, 0.1);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: #4a7c5c;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .form-submit:hover {
+            background: #3d6b4e;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(74, 124, 92, 0.3);
+        }
+
+        .form-submit:active { transform: translateY(0); }
+        .form-submit.loading { pointer-events: none; opacity: 0.7; }
+
+        .form-error {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            text-align: center;
+        }
+
+        .form-error.visible {
+            display: block;
+            animation: fadeInUp 0.3s ease forwards;
+        }
+
+        .form-confirmation {
+            display: none;
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .form-confirmation.active {
+            display: block;
+            animation: fadeInUp 0.4s ease forwards;
+        }
+
+        .form-confirmation .check {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: checkPop 0.5s ease forwards;
+        }
+
+        @keyframes checkPop {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .form-confirmation h3 {
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease 0.2s forwards;
+            padding-right: 0;
+        }
+
+        .form-confirmation p {
+            color: #666666;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease 0.35s forwards;
+        }
+
+        .form-confirmation .confirmation-note {
+            margin-top: 18px;
+            font-size: 0.92em;
+            color: #888888;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease 0.5s forwards;
+        }
+
+        .form-confirmation .btn-secondary {
+            opacity: 0;
+            animation: fadeInUp 0.5s ease 0.65s forwards;
+        }
+
+        .footer {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 40px 72px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88em;
+            color: #999999;
+        }
+
+        .footer-line {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-line hr {
+            border: none;
+            border-top: 1px solid #ebebeb;
+        }
+
+        @media (min-width: 1400px) {
+            nav, .hero, .divider, .section, .guide-intro, .guide-section, .guide-cta, .footer, .footer-line {
+                max-width: 1200px;
+            }
+            .hero { padding: 140px 40px 100px 40px; }
+            .hero h1 { font-size: 4em; }
+            .hero p { font-size: 1.35em; }
+            .section { padding: 100px 40px; }
+            .section h2 { font-size: 2em; }
+            .services-grid { grid-template-columns: 1fr 1fr; gap: 0 40px; }
+            .guide-intro h1 { font-size: 3em; }
+        }
+
+        @media (max-width: 700px) {
+            nav { padding: 18px 16px 0 16px; gap: 12px; }
+            .nav-left { gap: 16px; order: 1; width: 100%; justify-content: space-between; }
+            .logo { font-size: 1em; }
+            .nav-link { font-size: 0.82em; }
+            .nav-contact { order: 2; width: 100%; text-align: center; padding: 12px 18px; font-size: 0.9em; margin-top: 4px; }
+            .hero { padding: 50px 16px 36px 16px; }
+            .hero-badge { font-size: 0.7em; padding: 5px 12px; margin-bottom: 18px; }
+            .hero h1 { font-size: 2em; line-height: 1.2; margin-bottom: 14px; }
+            .hero p { font-size: 1em; line-height: 1.6; }
+            .btn-primary, .btn-secondary { width: 100%; text-align: center; padding: 14px 20px; font-size: 0.95em; }
+            .section { padding: 36px 16px; }
+            .section h2 { font-size: 1.35em; margin-bottom: 12px; }
+            .section p { font-size: 0.98em; max-width: 100%; }
+            .section-label { font-size: 0.7em; margin-bottom: 14px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-item { padding: 16px 0; }
+            .service-text { font-size: 0.95em; }
+            .terms-card { padding: 20px 18px; border-radius: 10px; }
+            .terms-card p { font-size: 0.95em; margin-bottom: 12px; padding-left: 18px; }
+            .terms-card p::before { top: 7px; width: 7px; height: 7px; }
+            .guide-intro { padding: 44px 16px 28px 16px; }
+            .guide-intro h1 { font-size: 1.7em; margin-bottom: 12px; }
+            .guide-intro p { font-size: 1em; }
+            .guide-section { padding: 28px 16px; }
+            .guide-section h2 { font-size: 1.15em; line-height: 1.4; }
+            .guide-section p { font-size: 0.95em; }
+            .guide-section ul li { font-size: 0.9em; padding: 7px 0 7px 18px; }
+            .guide-section ul li::before { top: 13px; width: 5px; height: 5px; }
+            .guide-note { padding: 14px 16px; font-size: 0.88em; border-radius: 6px; }
+            .guide-cta { padding: 28px 16px 56px 16px; }
+            .guide-cta p { font-size: 0.98em; }
+            .modal-overlay { padding: 12px; align-items: flex-end; }
+            .modal-overlay.active .modal { animation: modalInMobile 0.35s ease forwards; }
+            @keyframes modalInMobile {
+                from { opacity: 0; transform: translateY(60px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .modal { padding: 28px 18px 24px 18px; border-radius: 16px 16px 8px 8px; max-height: 85vh; max-height: 85dvh; max-width: 100%; }
+            .modal-close { top: 16px; right: 18px; font-size: 1.6em; padding: 6px 10px; }
+            .modal h3 { font-size: 1.15em; }
+            .modal-subtitle { font-size: 0.9em; margin-bottom: 20px; }
+            .form-group input, .form-group select, .form-group textarea { font-size: 1em; padding: 14px 14px; }
+            .form-group-other textarea { font-size: 1em; padding: 14px 14px; }
+            .form-submit { padding: 16px; font-size: 1em; }
+            .footer { padding: 24px 16px 40px 16px; flex-direction: column; gap: 8px; text-align: center; font-size: 0.8em; }
+            .footer-line { padding: 0 16px; }
+            .divider { padding: 0 16px; }
+            .service-item:hover { transform: none; }
+            .service-item:hover .service-icon { transform: none; }
+            .terms-card:hover { border-color: #eeeeee; box-shadow: none; }
+            .terms-card:hover p::before { transform: none; }
+        }
+
+        @media (max-width: 380px) {
+            .nav-left { gap: 10px; }
+            .nav-link { font-size: 0.76em; }
+            .logo { font-size: 0.95em; }
+            .hero h1 { font-size: 1.7em; }
+            .hero p { font-size: 0.93em; }
+            .guide-intro h1 { font-size: 1.5em; }
+            .guide-section h2 { font-size: 1.05em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+
+        <nav>
+            <div class="nav-left">
+                <a href="#" class="logo" onclick="showPage('home'); return false;">Pivot</a>
+                <a href="#" class="nav-link active" id="navHome" onclick="showPage('home'); return false;">Home</a>
+                <a href="#" class="nav-link" id="navGuide" onclick="showPage('guide'); return false;">Troubleshooting Guide</a>
+            </div>
+            <button class="nav-contact" onclick="openModal()">Contact</button>
+        </nav>
+
+        <div class="page active" id="pageHome">
+
+            <div class="hero">
+                <div class="hero-badge">Available for new clients</div>
+                <h1>Computer repair<br>done properly.</h1>
+                <p>Pivot Computer Services provides straightforward, reliable repair for desktops and laptops in Midland, MI. Complimentary diagnostics. Clear pricing. No surprises.</p>
+                <button class="btn-primary" onclick="openModal()">Get in Touch</button>
+            </div>
+
+            <div class="divider"><hr></div>
+
+            <div class="section section-animate">
+                <div class="section-label">Services</div>
+                <h2>What I handle</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <span class="service-icon">&#9679;</span>
+                        <span class="service-text">Diagnostics and troubleshooting</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">&#9679;</span>
+                        <span class="service-text">Virus and malware removal</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">&#9679;</span>
+                        <span class="service-text">SSD upgrades and optimization</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">&#9679;</span>
+                        <span class="service-text">New computer setup and data transfer</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">&#9679;</span>
+                        <span class="service-text">General system maintenance</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"><hr></div>
+
+            <div class="section section-animate">
+                <div class="section-label">Terms</div>
+                <h2>How I work</h2>
+                <div class="terms-card">
+                    <p>Diagnostic assessment is complimentary.</p>
+                    <p>Payment is collected only upon successful resolution.</p>
+                    <p>Replacement parts are ordered after your written approval of cost.</p>
+                    <p>Labor is quoted before any work begins.</p>
+                    <p>No charges are incurred without your prior agreement.</p>
+                </div>
+            </div>
+
+            <div class="divider"><hr></div>
+
+            <div class="section section-animate">
+                <div class="section-label">About</div>
+                <h2>Who I am</h2>
+                <div class="about-text">
+                    <p>Pivot Computer Services is an independent practice based in Midland, MI. I work exclusively on desktop and laptop computers. I do not service phones or tablets.</p>
+                    <p>I approach each repair with the same standard of care I apply to my own equipment. The process is simple: identify the problem, explain it clearly, and fix it correctly. Nothing more, nothing less.</p>
+                </div>
+            </div>
+
+            <div class="divider"><hr></div>
+
+            <div class="section section-animate" id="contact">
+                <div class="section-label">Contact</div>
+                <h2>Get in touch</h2>
+                <p>Tell me about your computer and I'll respond within a few hours. There is no cost or commitment to reach out.</p>
+                <button class="btn-primary" onclick="openModal()">Send a Message</button>
+            </div>
+
+            <div class="footer-line"><hr></div>
+
+            <div class="footer section-animate">
+                <span>&copy; 2026 Pivot Computer Services</span>
+                <span>Serving Midland, MI</span>
+            </div>
+
+        </div>
+
+        <div class="page" id="pageGuide">
+
+            <div class="guide-intro">
+                <h1>Troubleshooting Guide</h1>
+                <p>A few things you can try on your own before calling me. These steps cover the most common problems I see and don't require any technical experience. If something here doesn't make sense or doesn't work, don't worry — that's what I'm here for.</p>
+            </div>
+
+            <div class="divider"><hr></div>
+
+            <div class="guide-section section-animate">
+                <span class="guide-tag">Slow Computer</span>
+                <h2>Your computer feels sluggish or takes forever to start</h2>
+                <p>This is the number one complaint I hear, and honestly, it's often fixable without replacing anything. Before spending money, try these in order:</p>
+                <ul>
+                    <li><strong>Restart.</strong> I mean a real restart, not just closing the lid. A lot of people go weeks without doing this. It clears out temporary junk and gives the system a fresh start.</li>
+                    <li><strong>Check your storage.</strong> If your hard drive or SSD is more than about 85% full, performance will drop noticeably. Delete old files you don't need, or move photos and videos to an external drive.</li>
+                    <li><strong>Look at startup programs.</strong> Many apps set themselves to launch automatically when you turn the computer on. Most of them don't need to. Too many startup programs will bring even a fast machine to a crawl.</li>
+                </ul>
+                <div class="guide-note">
+                    <strong>Still slow?</strong> If your computer takes several minutes to start, makes a clicking or grinding sound, or freezes up completely even after a restart, you're probably dealing with a failing hard drive or another hardware issue. That's not something you can fix with settings. Reach out and I'll diagnose it at no charge.
+                </div>
+            </div>
+
+            <div class="divider"><hr></div>
+
+            <div class="guide-section section-animate">
+                <span class="guide-tag">Pop-ups & Redirects</span>
+                <h2>You're getting strange pop-ups or your browser keeps sending you to weird websites</h2>
+                <p>This almost always comes from a browser extension that snuck in, often bundled with something else you installed. Here's what to do:</p>
+                <ul>
+                    <li><strong>Check your extensions.</strong> Open your browser's settings, find the extensions or add-ons page, and remove anything you don't recognize or remember installing. If you're not sure what something is, disable it first and see if the problem stops.</li>
+                    <li><strong>Reset your browser.</strong> Both Chrome and Edge have a "reset settings" option. It won't delete your bookmarks or passwords, but it will disable all extensions and clear temporary data. This fixes most cases.</li>
+                    <li><strong>Run your antivirus.</strong> Whatever security software came with your computer — Windows Defender on a PC, for example — run a full scan. It won't catch everything, but it's a solid first step.</li>
+                </ul>
+                <div class="guide-note">
+                    <strong>Don't ignore this.</strong> If the pop-ups keep coming back after these steps, or if you see a scary warning telling you to call a phone number, close the browser and contact me. Some of these infections dig deeper than the browser, and trying to remove them yourself can make things worse.
+                </div>
+            </div>
+
+            <div class="divider"><hr></div>
+
+            <div class="guide-section section-animate">
+                <span class="guide-tag">Won't Turn On</span>
+                <h2>You press the power button and nothing happens</h2>
+                <p>Before you panic, let's rule out the simple stuff. I've seen plenty of "dead" computers that just had a loose cable.</p>
+                <ul>
+                    <li><strong>Check both ends of the power cable.</strong> Make sure it's firmly plugged into the wall and into the computer. It sounds obvious, but cables get bumped loose all the time.</li>
+                    <li><strong>Test the outlet.</strong> Plug a lamp or phone charger into the same outlet. If it doesn't work either, the problem is the outlet, not the computer.</li>
+                    <li><strong>Try a power drain.</strong> If it's a laptop, unplug the charger, remove the battery if it comes out, then hold the power button down for about 15 seconds. Put the battery back, plug it in, and try again. This clears residual charge that can sometimes prevent a boot.</li>
+                </ul>
+                <div class="guide-note">
+                    <strong>No lights, no fans, no sound?</strong> If the computer stays completely dead after these checks, the issue is likely internal — the power supply, the motherboard, or a short circuit. These need hands-on diagnosis with the right tools. I can tell you pretty quickly what you're dealing with.
+                </div>
+            </div>
+
+            <div class="divider"><hr></div>
+
+            <div class="guide-section section-animate">
+                <span class="guide-tag">Quick Fixes</span>
+                <h2>The two things that solve more problems than you'd think</h2>
+                <p>Before you spend any time troubleshooting, try these. They take five minutes combined and fix a surprising number of issues.</p>
+                <ul>
+                    <li><strong>Install updates.</strong> Both Windows and macOS push out regular updates that patch bugs. If you've been dismissing the "update available" notification for weeks, now's the time to let it run. Set it to install, walk away, and come back in 30 minutes.</li>
+                    <li><strong>Shut down completely.</strong> Not sleep, not hibernate, not "restart." A full shutdown. Wait 30 seconds, then turn it back on. This forces every component to reset properly. You'd be amazed how often this alone clears up whatever was wrong.</li>
+                </ul>
+                <div class="guide-note">
+                    <strong>If it comes right back...</strong> Some problems will disappear after a restart and then return a few hours or days later. That pattern usually points to something deeper — a failing drive, a corrupted system file, or a piece of software that's misbehaving. If you're stuck in that loop, let me take a look. No charge for the diagnosis.
+                </div>
+            </div>
+
+            <div class="divider"><hr></div>
+
+            <div class="guide-cta section-animate">
+                <p>Didn't fix it? No problem. That's exactly why I'm here. Diagnosis is free, and you only pay if I can solve the issue.</p>
+                <button class="btn-primary" onclick="openModal()">Get in Touch</button>
+            </div>
+
+            <div class="footer-line"><hr></div>
+
+            <div class="footer section-animate">
+                <span>&copy; 2026 Pivot Computer Services</span>
+                <span>Serving Midland, MI</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+
+            <div id="contactForm">
+                <h3>Send a Message</h3>
+                <p class="modal-subtitle">Fill out the form below and I'll get back to you within a few hours. Your email address will only be used to respond to your inquiry.</p>
+
+                <div class="form-error" id="formError">
+                    Something went wrong. Please check your connection and try again.
+                </div>
+
+                <form id="serviceForm" action="https://formsubmit.co/aidynduda2010@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="New Inquiry - Pivot Computer Services">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="Name" required placeholder="Your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="Email" required placeholder="Your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="device">Device Type</label>
+                        <select id="device" name="Device" required>
+                            <option value="" disabled selected>Select device type</option>
+                            <option value="Desktop">Desktop</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issue">Issue</label>
+                        <select id="issue" name="Issue" required onchange="handleIssueChange()">
+                            <option value="" disabled selected>Select the issue you're experiencing</option>
+                            <option value="Slow performance">Slow performance</option>
+                            <option value="Virus or malware">Virus or malware</option>
+                            <option value="Won't turn on">Won't turn on</option>
+                            <option value="Blue screen or crashing">Blue screen or crashing</option>
+                            <option value="Strange noises">Strange noises</option>
+                            <option value="Data transfer or backup">Data transfer or backup</option>
+                            <option value="New computer setup">New computer setup</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group-other" id="otherIssueGroup">
+                        <label for="otherIssue">Please describe the issue</label>
+                        <textarea id="otherIssue" name="Other Issue Details" rows="3" placeholder="Tell me what's going on with your computer. Include any details that might help."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Additional Details (Optional)</label>
+                        <textarea id="message" name="Message" rows="3" placeholder="Anything else you'd like me to know? When did the problem start? What have you already tried?"></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit" id="submitButton">Send Message</button>
+                </form>
+            </div>
+
+            <div class="form-confirmation" id="formConfirmation">
+                <div class="check">&#10003;</div>
+                <h3>Message Sent</h3>
+                <p>Thank you for reaching out. I'll read your message and respond within a few hours.</p>
+                <p class="confirmation-note">Please check your email. Once your message is reviewed, you will receive a reply at the address you provided.</p>
+                <button class="btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(function(page) {
+                page.classList.remove('active');
+            });
+            document.getElementById('pageHome').classList.remove('active');
+            document.getElementById('pageGuide').classList.remove('active');
+
+            if (pageName === 'home') {
+                document.getElementById('pageHome').classList.add('active');
+                document.getElementById('navHome').classList.add('active');
+                document.getElementById('navGuide').classList.remove('active');
+            } else if (pageName === 'guide') {
+                document.getElementById('pageGuide').classList.add('active');
+                document.getElementById('navGuide').classList.add('active');
+                document.getElementById('navHome').classList.remove('active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(handleScrollAnimations, 100);
+        }
+
+        function openModal() {
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+            resetForm();
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        function handleIssueChange() {
+            var issueSelect = document.getElementById('issue');
+            var otherGroup = document.getElementById('otherIssueGroup');
+            var otherTextarea = document.getElementById('otherIssue');
+
+            if (issueSelect.value === 'Other') {
+                otherGroup.classList.add('visible');
+                otherTextarea.setAttribute('required', 'required');
+            } else {
+                otherGroup.classList.remove('visible');
+                otherTextarea.removeAttribute('required');
+                otherTextarea.value = '';
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('serviceForm').reset();
+            document.getElementById('otherIssueGroup').classList.remove('visible');
+            document.getElementById('otherIssue').removeAttribute('required');
+            document.getElementById('contactForm').style.display = 'block';
+            document.getElementById('formConfirmation').classList.remove('active');
+            document.getElementById('formError').classList.remove('visible');
+            document.getElementById('submitButton').classList.remove('loading');
+        }
+
+        document.getElementById('serviceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            var form = this;
+            var submitButton = document.getElementById('submitButton');
+            var formError = document.getElementById('formError');
+            var formData = new FormData(form);
+
+            formError.classList.remove('visible');
+            submitButton.classList.add('loading');
+            submitButton.textContent = 'Sending...';
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(function(response) {
+                document.getElementById('contactForm').style.display = 'none';
+                document.getElementById('formConfirmation').classList.add('active');
+                form.reset();
+                document.getElementById('otherIssueGroup').classList.remove('visible');
+            })
+            .catch(function(error) {
+                formError.classList.add('visible');
+            })
+            .finally(function() {
+                submitButton.classList.remove('loading');
+                submitButton.textContent = 'Send Message';
+            });
+        });
+
+        function handleScrollAnimations() {
+            var elements = document.querySelectorAll('.section-animate');
+            elements.forEach(function(el) {
+                var rect = el.getBoundingClientRect();
+                var windowHeight = window.innerHeight;
+                if (rect.top < windowHeight - 80) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollAnimations);
+        window.addEventListener('load', handleScrollAnimations);
+    </script>
+
+</body>
+</html>
